@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="TestNg Regression Suite" verbose="3" parallel="tests" thread-count="3">
+<!-- verbose values are between 1 to 10 and it is effect on report genaration 3 is commenly used verbose value -->
+     
+     <!-- test block 1-->
+     <test name="Orange HRM Test_chrome">  
+     <parameter name="browser" value="chrome" />
+     <parameter name="url" value="https://orangehrm.com/contact-sales" />
+         <classes>
+             <class name="testcases.OrangeHRMTest" />
+         </classes>
+    </test>  
+    
+    <!-- the above same test block with firefox -->
+    <test name="Orange HRM Test_firefox">  
+     <parameter name="browser" value="chrome" />
+     <parameter name="url" value="https://orangehrm.com/contact-sales" />
+         <classes>
+             <class name="testcases.OrangeHRMTest" />
+         </classes>
+    </test>
+
+
+     <!-- test block 2-->
+    <test name="Google Test">  
+    <parameter name="browser" value="firefox" />
+    <parameter name="url" value="https://www.google.com/" />
+         <classes>
+             <class name="testcases.GoogleTest" />
+         </classes>
+    </test> 
+
+    <!-- test block 3-->
+    <test name="Opencart Test 1"> 
+    <parameter name="browser" value="edge" /> 
+    <parameter name="url" value="https://naveenautomationlabs.com/opencart/index.php?route=account/login" />
+         <classes>
+             <class name="testcases.OpencartTest1" />
+         </classes>
+    </test> 
+</suite>

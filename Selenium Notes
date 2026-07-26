@@ -1,0 +1,47 @@
+Selenium Maven Project 
+
+3rd party lib: Selenium + TestNG + poi + log4j + allure report
++jdk 11/17 
+
+maven-archetype-quickstart 
+1.5
+---------------------------------------------------------------------------------------
+Pros:
+opensource  +  free
+opensource - we can see the actual code / we can see the implementation
+free - no licencing required to use the tool
+Only for the web application : web automation tool
+cross browser: chrome/ff/edge/safari/brave/opera/ie/tore
+cross platform: window/mac/linux
+lang support: java/js/c#/python/ruby/go
+great community support
+selenium open source lib: Appium, webdriverIO, others
+W3CWebDriver - World Wide Web Consortium protocol/standards:
+test automation scripts(W3CWebDriver) --> browser(w3c) --> web application(w3c) 
+---w3c BiDi(Bidirectional)
+------------------------------------------------------------------------------------------
+Cons/limitation:
+mobile+api : NA 
+hardware : NA
+pdf/doc/documents : NA 
+security : NA
+performance : NA 
+QR Code/ OTP / SMS : NA
+email/gmail/ yahooo/ outlook : Not Recommended
+testing : Test cases : NA
+Captcha / Recaptcha : NA 
+2FA/ MFA : NA(Like its you plz press yes like )
+
+--------------------------------------------------------------------------------------------
+Chromium --> open source --> browser engine platform(Core) --> google
+chrome,MS edge, brave, opera, electron
+
+firefox-FF engine/nightly build engine
+
+safari-webkit - apple 
+----------------------------------------------------------------------------------------------
+# hirarchy of remote /web/chrome and all-
+"Search Context (I)" --(extends)--> "WebDriver (I)" --(Implements)--> RemoteWebDriver(C) --(Extends)--> ChromiumDriver(C) --(Extends)--> ChromeDriver(C)/EdgeDriver(C)
+                                                                          |--(Extends)-->FirefoxDriver(C)
+
+

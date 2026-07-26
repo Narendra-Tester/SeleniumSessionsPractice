@@ -1,0 +1,44 @@
+testNG : java unit testing lib / framwork : UTs/Automation tcs
+
+add dependencies in pom.xml + install testNG plugin ineclips 
+
+1.Design tcs 
+2.Test case with priority
+3.parallel execution
+4.depends on method 
+5.retry logic
+6.test report:pass/fail
+7.listeners: reports :allure,extent report
+8.expected exception
+9.assertions: hard/soft
+
+
+python: pytest
+php: phpunit
+c# : nunit
+js : mocha/jasmine
+Java : junit/testNG
+
+
+AAA pattern - The Arrange-Act-Assert (AAA) pattern is an industry-standard structural framework for writing clear and maintainable unit tests. 
+It divides each test into three distinct phases to isolate setup, execution, and verification. 
+--No dependency
+--test cases are independent
+--No priority
+
+A Arrange
+A Act 
+A Assert
+
+
+Selenium : Web Automation + testNG(tcs+asserts+report+others) ==> web automation testing
+Rest Assured (api automation) + testNG(tcs+asserts+report+others) ==> api automation testing
+Appium (mobile automation) + testNG(tcs+asserts+report+others) ==> mobile automation testing
+
+------------------------------------------
+Playwright java : playwright(web automation) + testNG(tcs+asserts+report+others) ==> web automation testing
+Playwright js/typescript : playwright(web automation) + test Runner (tcs+asserts+report+others)
+
+
+
+

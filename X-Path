@@ -1,0 +1,156 @@
+X-path : address of the element in HTML DOM
+
+1. Absolute X-path : Top node to that element 
+/html/body/div[2]/div/div/form/fieldset[1]/div[2]/div/input
+
+2. Relative X-path : Custom xpath 
+
+//1.With single attribute
+//htmltag[@attr='value']
+//input[@id='input-firstname']
+//input[@name='firstname']
+//input[@placeholder='First Name']
+   
+driver.findElement(By.xpath("//input[@placeholder='First Name'])).sendKeys("Narendra");
+
+//2.With multiple attribute
+//htmltag[@attr1='value' and @attr2='value' ]
+//input[@placeholder='First Name' and @type='text']
+//input[@placeholder='First Name' and @type='text' or @class='text']//a[@href='https://naveenautomationlabs.com/opencart/index.php?route=account/forgotten' and @class='list-group-item']
+
+//a[@href='https://naveenautomationlabs.com/opencart/index.php?route=account/forgotten' and @class='list-group-item']
+
+//3.Text(): link, paragraph, label, header h1 h2 h3....h6, span ....
+//htmltag[text()= 'value']
+//h2[text()='New Customer']
+
+//4. Text() with attribute 
+//htmltag[text()='value' and @attribute='value']
+//a[text()='Forgotten Password' and @class='list-group-item']
+
+//5. Contains() :
+//htmltag[contains(@attri,'value')]
+//input[contains(@placeholder,'E-Mail')]
+//input[contains(@placeholder,'Address')]
+
+//htmltag[contains(@attri1,'value') and contains(@attri2,'value') ]
+//input[contains(@placeholder,'E-Mail') and contains(@id,'input-email')]
+
+//input[contains(@placeholder,'E-Mail') and contains(@id,'input-email') and @name='email']
+
+//a[contains(@href,'forgotten') and @class='list-group-item']
+
+//6. Contains() with Text() :
+//htmltag[contains(text(),'value')]
+//h2[contains(text(),'Returning Customer')]
+//strong[contains(text(),'returning customer')]
+
+//7. Contains() with Text() and @attri
+//htmltag[contains(text(),'value') and contains(@attr,'value')]
+//a[contains(text(),'Recurring payments') and contains(@class,'group-item')]
+
+//htmltag[text()='value' and contains(@attr,'value')]
+
+//htmltag[contains(text()='value') and text()='value']
+ //strong[contains(text(),'returning customer') and text()='I am a returning customer']
+ 
+ //8. starts-with 
+ //htmltag[starts-with(@attr,'value')]
+ //input[starts-with(@placeholder,'E-Mail')]
+ 
+ //htmltag[starts-with(text(),'value')]
+ //p[starts-with(text(),'By creating an account')]
+ 
+ //9. ends-with : NA
+ 
+ //10. Indexing : 
+ //(//a[@class='list-group-item'])[1]
+ (//a[@class='list-group-item'])[position()=1]
+ 
+ driver.findElement(By.xpath("//(//a[@class='list-group-item'])[1]")).click();
+ 
+ //11. Parent to child : forward traversing
+ //parent/child --> direct child element
+ //parenttag[@attar= 'value']/childtag[@attr='value']
+ //div[@class= 'form-group']/input[@id='input-email']
+ //div[@class='form-group']/child::input[@id='input-email']
+ 
+ //parent//child --> direct + indirect child element
+ //div[@class= 'form-group']//input[@id='input-email']
+  //div[@class='form-control']/child::input[@id='input-email']
+ 
+ //html/body/div -->2
+ //html/body//div -->40
+ 
+ //How many footer links avalaible on the page?
+ //footer//a --> direct and indirect
+ 
+ (//form//input[@class='form-control'])[1]
+ (//form//input[@class='form-control'])[5]
+ (//form//input[@class='form-control'])[last()]
+ (//form//input[@class='form-control'])[last()-1]
+ 
+ ----------------------------------------------------------------
+ 
+ //VIMP - Dynamic ID/Element
+ <input id="automation_123">
+ <input id="automation_345">
+ <input id="automation_567">
+ <input id="automation_945">
+
+ By.id("automation_123") --- Not recommend
+ //So we can use in above case 
+ By.xpath("//input[contains(@id,'automation_')]")
+ By.xpath("//input[starts-with(@id,'automation_')]")
+ 
+ -----------------------------------------------------------------
+ 
+ //X-path axes - 
+ 
+ child to parent : backward traversing
+ //input[@id='input-firstname']/../../../../../../../../../.. --> top of the page/nod
+ //input[@id='input-firstname']/.. --> Immediate parent
+ //input[@id='input-firstname']/parent::div --> Immediate parent(Other way) --> Only direct parents 
+ 
+ //input[@id='input-firstname']/ancestor::div --> Direct + indirect parents
+ //input[@id='input-firstname']/ancestor::form -->1 of 1
+ 
+ //input[@id='input-firstname']/ancestor::*
+ 
+ ------------------------------------------------------------------
+ 
+//12.Siblings:
+//preceding-sibling
+//input[@id='input-email']/preceding-sibling::label
+//following-sibling
+//label[@for='input-email']/following-sibling::input[@id='input-email']
+
+//https://www.orangehrm.com/en/contact-sales :
+//In case of following-sibling -
+//option[@value='Afghanistan']/following-sibling::option --> 231 options
+//In case of precideng-sibling -
+//option[@value='Afghanistan']/preceding-sibling::option --> only 1 option
+
+---------------------------------------------------------------------
+/Dynamic xpath for webtable
+//td[text()='Joe.Root']/preceding-sibling::td/input[@type='checkbox']
+//td[text()='John.Smith']/preceding-sibling::td/input[@type='checkbox']
+//td[text()='Sarah.Johnson']/preceding-sibling::td/input[@type='checkbox']
+
+----------------------------------------------------------------------
+//Xpath of espnCricInfo 
+//URL - https://www.espncricinfo.com/series/one-day-cup-aus-2025-26-1495275/tasmania-vs-new-south-wales-20th-match-1495329/full-scorecard
+//Xpath for one of match and their batter's wiket tacker
+//span[text()='Caleb Jewell']/ancestor::td/following-sibling::td[1]
+//span[text()='Mitchell Owen']/ancestor::td/following-sibling::td[1]
+
+
+
+
+
+
+
+
+
+
+
