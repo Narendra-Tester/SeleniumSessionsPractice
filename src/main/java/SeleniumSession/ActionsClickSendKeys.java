@@ -22,7 +22,7 @@ public class ActionsClickSendKeys {
 		By policyCheck = By.name("agree");
 		WebElement policyCheckEle = driver.findElement(policyCheck);
 		
-		//this method directly enter the value without clcicking the field
+		//this method directly enter the value without clicking the field......
 		//firstNameEle.sendKeys("Narendra Automation");
 		
 		//This method move to element(fn) --> click(fn) --> sendKeys(value)
@@ -32,7 +32,7 @@ public class ActionsClickSendKeys {
 		//This method move to element(policycheck) --> click(agree)
 		act.click(policyCheckEle).perform();
 
-		//VIMP question - what is difference between normal sendKeys and actionclass sendKeys
+		//VIMP question - what is difference between normal sendKeys and actionclass sendKeys......
 		//Normal send keys directly enter the value in the field/target element
 		//And Actions Class sendkeys firstly movetoelement click the target and then enter the value
 		
